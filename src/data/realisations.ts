@@ -299,4 +299,31 @@ export const realisations: Realisation[] = [
       { libelle: { fr: 'Le projet Capstone', en: 'The Capstone project' }, href: '/capstone' },
     ],
   },
+  {
+    id: 'hi-paris-bootcamp',
+    type: 'distinction',
+    titre: {
+      fr: 'Prédire la durée de vie restante des moteurs d’avion',
+      en: 'Predicting the remaining useful life of aircraft engines',
+    },
+    cadre: { fr: 'Data Boot Camp de Hi! PARIS', en: 'Hi! PARIS Data Boot Camp' },
+    quand: { fr: 'Août 2025', en: 'August 2025' },
+    distinction: { fr: 'Prix de l’approche scientifique', en: 'Best Scientific Approach Award' },
+    resume: {
+      fr: 'Au Data Boot Camp de Hi! PARIS, cinq jours intensifs en IA et science des données organisés par HEC Paris et l’Institut Polytechnique de Paris, l’équipe a travaillé sur les données de capteurs de moteurs d’avion du jeu NASA C‑MAPSS. À partir de ces séries temporelles, ses modèles estiment la durée de vie restante d’un moteur avant défaillance. Le prix récompense la rigueur et la profondeur de sa méthode.',
+      en: 'At the Hi! PARIS Data Boot Camp, five intensive days of AI and data science run by HEC Paris and Institut Polytechnique de Paris, the team worked on aircraft engine sensor data from NASA’s C‑MAPSS dataset. From these time series, its models estimate how long an engine can run before it fails. The award recognises the rigour and depth of its methodology.',
+    },
+    equipe: [
+      { nom: 'Tharushan Uthayakumar', promo: 'CPES26' },
+      { nom: 'Raphaël Contri', promo: 'CPES26' },
+      { nom: 'Rémi Malapert', promo: 'CPES26' },
+      { nom: 'Othmane Nammous', promo: 'CPES26' },
+    ],
+    couverture: {
+      fond: '#fde8ef',
+      image: '/assets/realisations/hi-paris.webp',
+      ajustement: 'contain',
+    },
+    liens: [{ libelle: { fr: 'Le Data Boot Camp', en: 'The Data Boot Camp' }, href: 'https://hi-paris.fr/education/databootcamp/' }],
+  },
 ];

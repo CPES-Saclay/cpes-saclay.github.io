@@ -684,5 +684,13 @@
     "parcours": "sante",
     "linkedin": null,
     "contact": "camille.voinson-kergrohenne@universite-paris-saclay.fr"
+  },
+  {
+    "nom": "Brieuc CHEVALLIER",
+    "photo": "/assets/etudiants/brieucchevallier.webp",
+    "annee": "L1",
+    "parcours": "sante",
+    "linkedin": null,
+    "contact": "brieuc.chevallier@cpes-paris-saclay.fr"
   }
 ]
