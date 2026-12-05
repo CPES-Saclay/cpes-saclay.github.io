@@ -1,0 +1,344 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getLangFromUrl } from '../i18n';
+import etudiants from '../data/etudiants.json';
+import { realisations, libellesTypes, type TypeRealisation, type Membre } from '../data/realisations';
+
+interface Props {
+  /** Version courte (accueil, Nos étudiants) : les N plus récentes, mêmes cartes, sans filtres. */
+  limite?: number;
+}
+
+const { limite } = Astro.props;
+const liste = limite ? realisations.slice(0, limite) : realisations;
+
+const lang = getLangFromUrl(Astro.url);
+const fr = lang === 'fr';
+const tr = (b: { fr: string; en: string }) => (fr ? b.fr : b.en);
+const lien = (href: string) => (href.startsWith('/') && !fr ? `/en${href}` : href);
+const externe = (href: string) => /^https?:/.test(href);
+
+const t = {
+  tous: fr ? 'Tous' : 'All',
+  filtrer: fr ? 'Filtrer par type' : 'Filter by type',
+  equipe: fr ? 'Équipe' : 'Team',
+  horsCpes: fr ? 'hors CPES' : 'non-CPES',
+};
+
+// Photo des membres du CPES qui ont une fiche sur la page Nos étudiants (noms comparés sans accents ni casse).
+const cle = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const photos = new Map(etudiants.filter((e) => e.photo).map((e) => [cle(e.nom), e.photo as string]));
+
+// Membre du CPES : nom complet, promo et photo. Hors CPES : « Prénom N. », sans photo.
+function membre(m: Membre) {
+  const mots = m.nom.split(/\s+/).filter(Boolean);
+  if ('externe' in m) {
+    const initialeNom = mots.length > 1 ? mots[mots.length - 1][0].toUpperCase() : '';
+    const affiche = initialeNom ? `${mots[0]} ${initialeNom}.` : mots[0];
+    return { cpes: false, photo: undefined, initiales: mots[0][0].toUpperCase() + initialeNom, bulle: `${affiche} (${t.horsCpes})` };
+  }
+  const initiales = m.nom.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
+  return { cpes: true, photo: photos.get(cle(m.nom)), initiales, bulle: `${m.nom} (${m.promo})` };
+}
+
+const types = (Object.keys(libellesTypes) as TypeRealisation[]).filter((t) => realisations.some((r) => r.type === t));
+
+const filtres: Record<TypeRealisation, { fr: string; en: string }> = {
+  projet: { fr: 'Projets', en: 'Projects' },
+  publication: { fr: 'Publications', en: 'Publications' },
+  distinction: { fr: 'Distinctions', en: 'Awards' },
+  association: { fr: 'Associations', en: 'Associations' },
+};
+
+---
+
+<div class="realisations not-prose">
+  {!limite && <div class="flex filtre-options flex-wrap mb-8" role="group" aria-label={t.filtrer}>
+    <label class="filtre-option cursor-pointer"><input type="radio" name="type-realisation" value="tous" checked hidden /><span>{t.tous}</span></label>
+    {types.map((type) => (
+      <label class="filtre-option cursor-pointer"><input type="radio" name="type-realisation" value={type} hidden /><span>{tr(filtres[type])}</span></label>
+    ))}
+  </div>}
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {liste.map((r) => {
+      const c = r.couverture;
+      const equipe = (r.equipe ?? []).map(membre);
+      // Noms au survol seulement ; une grande équipe a ses visages plus resserrés.
+      const grande = equipe.length > 6;
+      return (
+        <article
+          data-type={r.type}
+          class="carte-realisation group flex flex-col border border-secondary/15 bg-base-100"
+        >
+          <div
+            class="visuel relative overflow-hidden shrink-0 aspect-video"
+            oncontextmenu="return false"
+            style={`background:${c.fond}`}
+          >
+            {c.image ? (
+              /* Image en fond de bloc : on ne peut ni l'ouvrir, ni la glisser, ni l'enregistrer d'un clic droit. */
+              <div
+                aria-hidden="true"
+                class:list={['image-visuel absolute', c.ajustement === 'cover' ? 'inset-0' : r.distinction ? 'inset-6 bottom-12' : 'inset-6']}
+                style={`background-image:url('${c.image}');background-size:${c.ajustement === 'cover' ? 'cover' : 'contain'}`}
+              ></div>
+            ) : (
+              <div class="contenu-visuel absolute inset-0 flex flex-col justify-end gap-2 p-5 text-white">
+                {c.icone && <Icon name={c.icone} class="text-3xl opacity-90" />}
+                {c.texte && <span class="text-base font-bold leading-snug max-w-[24ch]">{tr(c.texte)}</span>}
+              </div>
+            )}
+            <span class="badge-type">{tr(libellesTypes[r.type])}</span>
+            {r.distinction && (
+              <span class="badge-distinction"><Icon name="ri:trophy-line" />{tr(r.distinction)}</span>
+            )}
+            {c.logo && <div class="logo-visuel" aria-hidden="true" style={`background-image:url('${c.logo}')`}></div>}
+          </div>
+
+          <div class="flex flex-col gap-2.5 p-5 flex-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs text-secondary">
+              <span class="font-semibold uppercase tracking-wider">{tr(r.cadre)}</span>
+              {r.quand && <span class="tabular-nums">{tr(r.quand)}</span>}
+            </div>
+            <h3 class="titre-carte text-secondary">{tr(r.titre)}</h3>
+            <p class="text-sm text-secondary leading-relaxed m-0">{tr(r.resume)}</p>
+
+            {equipe.length > 0 && (
+              <div class="mt-1">
+                <ul class:list={['avatars', { serres: grande }]} aria-label={t.equipe}>
+                  {equipe.map((m) => (
+                    <li
+                      class:list={['avatar-membre', m.cpes ? 'avatar-cpes' : 'avatar-externe']}
+                      tabindex="0"
+                      data-bulle={m.bulle}
+                      aria-label={m.bulle}
+                      style={m.photo ? `background-image:url('${m.photo}')` : undefined}
+                    >{!m.photo && m.initiales}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div class="flex flex-wrap gap-2 mt-auto pt-3">
+              {r.liens.map((l, j) => (
+                <a
+                  href={lien(l.href)}
+                  target={externe(l.href) ? '_blank' : undefined}
+                  rel={externe(l.href) ? 'noopener noreferrer' : undefined}
+                  class:list={['lien-realisation', { principal: j === 0 }]}
+                >
+                  {tr(l.libelle)}
+                  <Icon name={externe(l.href) ? 'ri:arrow-right-up-line' : 'ri:arrow-right-line'} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  /* Filtres : même style que la page Nos étudiants, sans JavaScript. */
+  .filtre-option span {
+    display: block;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.825rem;
+    font-weight: 500;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+    border-left-width: 0;
+    color: var(--color-secondary);
+    user-select: none;
+    white-space: nowrap;
+  }
+  .filtre-option:first-child span {
+    border-left-width: 1px;
+  }
+  .filtre-option input:checked + span {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    border-color: var(--color-secondary);
+  }
+  .realisations:has(input[value="projet"]:checked) .carte-realisation:not([data-type="projet"]),
+  .realisations:has(input[value="publication"]:checked) .carte-realisation:not([data-type="publication"]),
+  .realisations:has(input[value="distinction"]:checked) .carte-realisation:not([data-type="distinction"]),
+  .realisations:has(input[value="association"]:checked) .carte-realisation:not([data-type="association"]) {
+    display: none;
+  }
+  
+  .carte-realisation {
+    transition: border-color 0.2s ease;
+  }
+  .carte-realisation:hover {
+    border-color: color-mix(in srgb, var(--color-secondary) 45%, transparent);
+  }
+  .image-visuel {
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  /* Zoom au survol de la carte : l'image, ou l'icône et le titre des visuels sans image. */
+  .image-visuel,
+  .contenu-visuel {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .contenu-visuel {
+    transform-origin: bottom left;
+  }
+  .carte-realisation:hover .image-visuel {
+    transform: scale(1.07);
+  }
+  .carte-realisation:hover .contenu-visuel {
+    transform: scale(1.05);
+  }
+  .visuel {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Titre de carte : prime sur le style des titres des pages en mode texte (Nos étudiants). */
+  .titre-carte {
+    margin: 0;
+    padding: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.375;
+  }
+
+  .badge-type,
+  .badge-distinction {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .badge-type {
+    top: 0.85rem;
+    left: 0.85rem;
+    background: #ffffff;
+    color: #000000;
+  }
+  /* En bas à droite : en haut, il chevaucherait le type sur mobile. */
+  .badge-distinction {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    background: #0026ff;
+    color: #ffffff;
+  }
+
+  .logo-visuel {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    height: 3rem;
+    width: 5.5rem;
+    background-color: #ffffff;
+    background-size: auto calc(100% - 0.7rem);
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .avatars {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Neutralise les styles de liste des pages en mode texte (tiret « — », retrait, marges). */
+  .avatars > li {
+    margin: 0;
+    padding: 0;
+  }
+  .avatars > li::before {
+    content: none;
+  }
+  .avatars > li + li {
+    margin-left: -0.45rem;
+  }
+  .avatars.serres > li + li {
+    margin-left: -0.75rem;
+  }
+  .avatar-membre {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 9999px;
+    /* Liseré de la couleur du fond, pour séparer les visages qui se chevauchent. */
+    box-shadow: 0 0 0 2px var(--color-base-100);
+    background-size: cover;
+    background-position: center;
+    font-size: 0.66rem;
+    font-weight: 700;
+    cursor: default;
+  }
+  /* Sans bordure. Hors CPES : initiales plus pâles (et nom abrégé, « hors CPES » au survol). */
+  .avatar-cpes {
+    background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-base-100));
+    color: var(--color-secondary);
+  }
+  .avatar-externe {
+    background-color: color-mix(in srgb, var(--color-secondary) 5%, var(--color-base-100));
+    color: color-mix(in srgb, var(--color-secondary) 45%, transparent);
+  }
+  /* Bulle au survol ou au focus clavier : nom et promo (ou « hors CPES »). */
+  .avatar-membre[data-bulle]::after {
+    content: attr(data-bulle);
+    position: absolute;
+    bottom: calc(100% + 0.45rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 0.3rem 0.55rem;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .avatar-membre[data-bulle]:hover::after,
+  .avatar-membre[data-bulle]:focus-visible::after {
+    opacity: 1;
+  }
+  /* Le visage survolé passe devant ses voisins. */
+  .avatar-membre:hover,
+  .avatar-membre:focus-visible {
+    z-index: 5;
+  }
+  .avatar-membre:focus-visible {
+    outline: 2px solid #0026ff;
+    outline-offset: 2px;
+  }
+
+  .lien-realisation {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-secondary);
+  }
+  .lien-realisation:hover,
+  .lien-realisation.principal {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+  }
+  .lien-realisation.principal:hover {
+    opacity: 0.8;
+  }
+</style>

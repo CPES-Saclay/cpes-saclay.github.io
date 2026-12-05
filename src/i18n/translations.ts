@@ -21,6 +21,7 @@ export const translations = {
     etudiants: "Nos étudiants",
     alumnis: "Nos alumni",
     temoignages: "Témoignages",
+    realisations: "Réalisations des étudiants",
     presse: "Presse",
     mode: "Mode",
     languesSportsAteliers: "Langues, sports et ateliers",
@@ -55,8 +56,6 @@ export const translations = {
     footerTitre2: "Un cursus pluridisciplinaire unique alliant mathématiques, informatique, économie, société ou santé, sciences des données et IA.",
     footerDescription: "Allier l'exigence des classes préparatoires à l'écosystème de recherche et de formation du plateau de Saclay.",
     electif: "Électif",
-    notFoundTitle: "404 - Page non trouvée",
-    notFoundDescription: "",
     kitPresse: "Kit de presse"
   },
   en: {
@@ -74,6 +73,7 @@ export const translations = {
     etudiants: "Our students",
     alumnis: "Our alumni",
     temoignages: "Testimonials",
+    realisations: "Student achievements",
     presse: "Press",
     mode: "Mode",
     languesSportsAteliers: "Languages, sports and workshops",
@@ -108,8 +108,6 @@ export const translations = {
     footerTitre2: "A unique interdisciplinary curriculum combining mathematics, computer science, economics, society or health, data science and AI.",
     footerDescription: "Combining the rigour of preparatory classes with the research and training ecosystem of the Saclay plateau.",
     electif: "Elective",
-    notFoundTitle: "404 - Page not found",
-    notFoundDescription: "",
     kitPresse: "Press kit"
   }
 } as const;

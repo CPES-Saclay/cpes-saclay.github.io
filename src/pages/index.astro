@@ -7,6 +7,7 @@ import Button from "../components/Button.astro";
 import AlumniSlider from "../components/AlumniSlider.astro";
 import VideoPlayer from "../components/VideoPlayer.astro";
 import { Icon } from "astro-icon/components";
+import RealisationsGrid from "../components/RealisationsGrid.astro";
 import { annonce, annonceActive } from "../data/annonce";
 ---
 
@@ -159,6 +160,7 @@ import { annonce, annonceActive } from "../data/annonce";
     </div>
   </section>
 
+
   <section class="py-16">
     <h2 class="text-[clamp(1.5rem,2.5vw,2rem)] font-extrabold text-secondary mb-3 leading-[1.2] tracking-[-0.01em]">Cinq établissements délivrant des enseignements</h2>
     <Partenaires />
@@ -273,6 +275,14 @@ import { annonce, annonceActive } from "../data/annonce";
     <div class="mt-8">
       <Button href="/nos-etudiants" icon="ri:arrow-right-line" iconPosition="right" position="right" class="mb-0">Nos étudiants</Button>
     </div>
+  </section>
+
+  <section class="py-16">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-8">
+      <h2 class="text-[clamp(1.5rem,2.5vw,2rem)] font-extrabold text-secondary leading-[1.2] tracking-[-0.01em] m-0">Réalisations des étudiants</h2>
+      <a href="/realisations" class="inline-flex items-center gap-[0.3rem] text-[0.8rem] font-semibold text-secondary no-underline hover:opacity-60 transition-opacity">Voir toutes les réalisations <Icon name="ri:arrow-right-line" /></a>
+    </div>
+    <RealisationsGrid limite={3} />
   </section>
 
   <section class="py-16">

@@ -7,6 +7,8 @@ description: "Projet Capstone du CPES Paris-Saclay en L3, conçu avec HEC Paris 
 order: 1
 ---
 
+import ButtonsBox from '../components/ButtonsBox.astro';
+
 # Projet Capstone
 
 Le projet Capstone constitue l'aboutissement académique et pratique du CPES en L3. Il mobilise l'ensemble des compétences acquises au fil du cursus, mathématiques, informatique, sciences des données, discipline de spécialité, dans un cadre exigeant, ancré dans la réalité professionnelle et scientifique. C'est un projet de grande envergure, mené en équipe, sur un problème concret posé par un laboratoire, une entreprise ou une startup partenaire. Les thématiques sont variables d'une année à l'autre et couvrent un spectre large : économie, santé, environnement, société, technologies, etc.
@@ -32,3 +34,9 @@ L'évaluation porte sur plusieurs dimensions :
 Le Capstone vise à préparer les étudiants à deux horizons complémentaires :
 - L'entrée dans le monde professionnel ou entrepreneurial avec une expérience de projet réel et une exposition à l'écosystème des startups et des entreprises.
 - La poursuite en master, grande école ou recherche, avec une démonstration concrète de leur capacité à conduire un projet de bout en bout.
+
+<ButtonsBox
+  links={[
+    { href: "/realisations", icon: "ri:arrow-right-line", title: "Voir des réalisations d'étudiants", iconPosition: "right" },
+  ]}
+/>

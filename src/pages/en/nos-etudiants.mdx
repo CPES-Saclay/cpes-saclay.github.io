@@ -10,6 +10,7 @@ order: 1
 import EtudiantsGrid from '../../components/EtudiantsGrid.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
 import ButtonsBox from '../../components/ButtonsBox.astro';
+import RealisationsGrid from '../../components/RealisationsGrid.astro';
 
 # Our students
 
@@ -19,9 +20,14 @@ Do you still have questions about the CPES Paris-Saclay? Feel free to contact ou
 
 <EtudiantsGrid />
 
+<h2 id="their-achievements" class="mt-10!">Their achievements</h2>
+
+<RealisationsGrid limite={3} />
+
 <ButtonsBox
   links={[
     { href: "/en/temoignages", icon: "ri:arrow-right-line", title: "Read the testimonials", iconPosition: "right" },
     { href: "/en/nos-alumnis", icon: "ri:arrow-right-line", title: "See our alumni", iconPosition: "right" },
+    { href: "/en/realisations", icon: "ri:arrow-right-line", title: "See all achievements", iconPosition: "right" },
   ]}
 />

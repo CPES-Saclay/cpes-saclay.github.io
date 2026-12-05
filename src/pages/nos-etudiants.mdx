@@ -10,6 +10,7 @@ order: 1
 import EtudiantsGrid from '../components/EtudiantsGrid.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import ButtonsBox from '../components/ButtonsBox.astro';
+import RealisationsGrid from '../components/RealisationsGrid.astro';
 
 # Nos étudiants
 
@@ -19,9 +20,14 @@ Vous avez encore des questions sur le CPES Paris-Saclay ? N'hésitez pas à cont
 
 <EtudiantsGrid />
 
+<h2 id="leurs-realisations" class="mt-10!">Leurs réalisations</h2>
+
+<RealisationsGrid limite={3} />
+
 <ButtonsBox
   links={[
     { href: "/temoignages", icon: "ri:arrow-right-line", title: "Lire les témoignages", iconPosition: "right" },
     { href: "/nos-alumnis", icon: "ri:arrow-right-line", title: "Voir nos alumni", iconPosition: "right" },
+    { href: "/realisations", icon: "ri:arrow-right-line", title: "Voir toutes les réalisations", iconPosition: "right" },
   ]}
 />

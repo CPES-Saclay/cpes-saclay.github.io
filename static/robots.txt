@@ -3,5 +3,6 @@ Disallow: /assets/etudiants/
 Disallow: /assets/internat/
 Disallow: /assets/debouches/
 Disallow: /assets/presse/
+Disallow: /assets/realisations/
 
 Sitemap: https://cpes-paris-saclay.fr/sitemap-index.xml

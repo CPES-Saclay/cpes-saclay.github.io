@@ -1,13 +1,52 @@
 ---
-import DefaultLayout from "../layouts/Default.astro";
-import { getLangFromUrl, useTranslations } from '../i18n';
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+import DefaultLayout from '../layouts/Default.astro';
+import Button from '../components/Button.astro';
+
+// GitHub Pages sert ce même fichier pour toute adresse inconnue, y compris sous /en :
+// les deux versions sont dans la page, et le script affiche l'anglais quand l'adresse commence par /en.
+const versions = [
+  {
+    lang: 'fr',
+    prefixe: '',
+    erreur: 'Erreur 404',
+    titre: 'Page introuvable',
+    texte: 'Le lien est peut-être erroné, ou la page a été déplacée lors d’une mise à jour.',
+    accueil: 'Retour à l’accueil',
+    contact: 'Nous contacter',
+  },
+  {
+    lang: 'en',
+    prefixe: '/en',
+    erreur: 'Error 404',
+    titre: 'Page not found',
+    texte: 'The link may be incorrect, or the page may have moved during an update.',
+    accueil: 'Back to the homepage',
+    contact: 'Contact us',
+  },
+];
 ---
 
-<DefaultLayout>
-    <div class="flex flex-col justify-center items-center mt-12 gap-3">
-      <h1 class="text-5xl font-bold text-center">{t("notFoundTitle")}</h1>
-      <p class="text-xl text-center">{t("notFoundDescription")}</p>
-    </div>
+<DefaultLayout title="Page introuvable" noindex={true}>
+  {versions.map((v) => (
+    <section class="max-w-[46rem] py-8 md:py-16" lang={v.lang} data-version={v.lang} hidden={v.lang === 'en'}>
+      <p class="text-[0.75rem] font-bold uppercase tracking-[0.08em] text-secondary mb-2">{v.erreur}</p>
+      <h1 class="text-4xl md:text-6xl font-black text-secondary leading-[1.05] tracking-[-0.02em] mb-4">{v.titre}</h1>
+      <p class="text-base text-secondary leading-[1.75] mb-8">{v.texte}</p>
+      <div class="flex flex-wrap gap-3">
+        <Button href={`${v.prefixe}/`} variant="primary" class="mb-0!">{v.accueil}</Button>
+        <Button href={`${v.prefixe}/contact`} variant="outline" class="mb-0!">{v.contact}</Button>
+      </div>
+    </section>
+  ))}
+
+  <script is:inline>
+    (function () {
+      var chemin = location.pathname;
+      if (chemin !== '/en' && chemin.indexOf('/en/') !== 0) return;
+      document.documentElement.lang = 'en';
+      document.title = 'Page not found – CPES Paris-Saclay';
+      document.querySelector('[data-version="fr"]').hidden = true;
+      document.querySelector('[data-version="en"]').hidden = false;
+    })();
+  </script>
 </DefaultLayout>

@@ -1,0 +1,27 @@
+---
+import DefaultLayout from "../layouts/Default.astro";
+import RealisationsGrid from "../components/RealisationsGrid.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+---
+
+<DefaultLayout
+    title="Réalisations des étudiants"
+    description="Projets, publications, distinctions et initiatives des étudiants et diplômés du CPES Paris-Saclay : projets Capstone, challenges open data, articles et associations."
+    showBreadcrumbs={true}
+>
+    <h1 class="text-4xl font-black text-secondary tracking-tight leading-[1.1] mb-4">
+        Réalisations des étudiants
+    </h1>
+
+    <p class="text-secondary leading-[1.75] mb-4 max-w-[70ch]">
+        Projets, publications, distinctions et initiatives : ce que les étudiants
+        et les diplômés du CPES Paris-Saclay réalisent pendant et après leur
+        cursus, seuls ou en équipe.
+    </p>
+
+    <Disclaimer>Ces réalisations sont des travaux personnels ou collectifs d'étudiants et de diplômés. Elles n'engagent que leurs auteurs et ne reflètent pas la position du CPES Paris-Saclay ni de ses établissements partenaires.</Disclaimer>
+    <div class="h-6"></div>
+
+    <RealisationsGrid />
+
+</DefaultLayout>

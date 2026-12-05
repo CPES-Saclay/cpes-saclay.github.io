@@ -11,8 +11,10 @@ const { url } = Astro;
 const pathSegments = url.pathname
   .split("/")
   .filter((segment) => segment !== "");
+// Pages anglaises : premier lien vers l'accueil anglais.
+const en = pathSegments[0] === "en";
 let breadcrumbs = [
-  { name: "Accueil", href: "/", icon: "tabler:home" },
+  { name: en ? "Home" : "Accueil", href: en ? "/en/" : "/", icon: "tabler:home" },
   ...pathSegments.map((segment, index) => {
     const href = "/" + pathSegments.slice(0, index + 1).join("/");
     const isLast = index === pathSegments.length - 1;
@@ -35,7 +37,7 @@ if (breadcrumbs.at(1)?.name === "En") {
 }
 ---
 
-<nav class="text-sm" aria-label="Fil d'Ariane">
+<nav class="text-sm" aria-label={en ? "Breadcrumb" : "Fil d'Ariane"}>
   <ul class="flex flex-wrap items-center gap-x-1 gap-y-2">
     {
       breadcrumbs.map((crumb, index) => (

@@ -1,0 +1,27 @@
+---
+import DefaultLayout from "../../layouts/Default.astro";
+import RealisationsGrid from "../../components/RealisationsGrid.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+---
+
+<DefaultLayout
+    title="Student achievements"
+    description="Projects, publications, awards and initiatives by CPES Paris-Saclay students and graduates: Capstone projects, open data challenges, articles and associations."
+    showBreadcrumbs={true}
+>
+    <h1 class="text-4xl font-black text-secondary tracking-tight leading-[1.1] mb-4">
+        Student achievements
+    </h1>
+
+    <p class="text-secondary leading-[1.75] mb-4 max-w-[70ch]">
+        Projects, publications, awards and initiatives: what CPES Paris-Saclay
+        students and graduates achieve during and after the programme, on their
+        own or as a team.
+    </p>
+
+    <Disclaimer>These achievements are the personal or collective work of students and graduates. They are the sole responsibility of their authors and do not reflect the position of the CPES Paris-Saclay or its partner institutions.</Disclaimer>
+    <div class="h-6"></div>
+
+    <RealisationsGrid />
+
+</DefaultLayout>
