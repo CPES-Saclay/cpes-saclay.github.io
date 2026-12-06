@@ -164,6 +164,26 @@ export const realisations: Realisation[] = [
     ],
   },
   {
+    id: 'alumni',
+    type: 'association',
+    titre: { fr: 'Alumni CPES Paris-Saclay', en: 'Alumni CPES Paris-Saclay' },
+    cadre: { fr: 'Association des alumni', en: 'Alumni association' },
+    quand: { fr: 'Juillet 2026', en: 'July 2026' },
+    resume: {
+      fr: 'Créée par les diplômés de la première promotion, l’association rassemble les anciens étudiants du CPES Paris-Saclay pour garder le lien entre les promotions, entre anciens comme avec les étudiants actuels.',
+      en: 'Founded by graduates of the first cohort, the association brings together former CPES Paris-Saclay students to keep the cohorts connected, among alumni and with current students.',
+    },
+    couverture: {
+      fond: '#0D0057',
+      image: '/assets/realisations/alumni.webp',
+      ajustement: 'contain',
+    },
+    liens: [
+      { libelle: { fr: 'LinkedIn des alumni', en: 'Alumni LinkedIn' }, href: 'https://www.linkedin.com/company/alumni-cpes-paris-saclay' },
+      { libelle: { fr: 'Instagram des alumni', en: 'Alumni Instagram' }, href: 'https://www.instagram.com/alumni_cpesparissaclay/' },
+    ],
+  },
+  {
     id: 'wattaboutyou',
     type: 'projet',
     titre: { fr: 'WattAboutYou', en: 'WattAboutYou' },
@@ -325,5 +345,25 @@ export const realisations: Realisation[] = [
       ajustement: 'contain',
     },
     liens: [{ libelle: { fr: 'Le Data Boot Camp', en: 'The Data Boot Camp' }, href: 'https://hi-paris.fr/education/databootcamp/' }],
+  },
+  {
+    id: 'bde',
+    type: 'association',
+    titre: { fr: 'BDE CPES Paris-Saclay', en: 'BDE CPES Paris-Saclay' },
+    cadre: { fr: 'Association étudiante, bureau des étudiants', en: 'Student association, student union' },
+    quand: { fr: 'Juillet 2024', en: 'July 2024' },
+    resume: {
+      fr: 'Créé par les étudiants de la première promotion, le bureau des étudiants anime la vie étudiante du CPES Paris-Saclay : week-end d’intégration, sweats de promo, parrainage entre promotions et bien plus encore.',
+      en: 'Founded by students of the first cohort, the student union runs student life at the CPES Paris-Saclay: welcome weekend, cohort sweatshirts, a buddy scheme between cohorts and much more.',
+    },
+    couverture: {
+      fond: '#70020F',
+      image: '/assets/realisations/bde.webp',
+      ajustement: 'contain',
+    },
+    liens: [
+      { libelle: { fr: 'LinkedIn du BDE', en: 'BDE LinkedIn' }, href: 'https://www.linkedin.com/company/bde-cpes-paris-saclay' },
+      { libelle: { fr: 'Instagram du BDE', en: 'BDE Instagram' }, href: 'https://www.instagram.com/cpes_parissaclay/' },
+    ],
   },
 ];
