@@ -9,7 +9,8 @@ type Bilingue = { fr: string; en: string };
 
 /** Membre d'une équipe : `promo` pour un étudiant ou diplômé du CPES (nom complet affiché),
  *  `externe` pour une personne extérieure au CPES (affichée « Prénom N. », sans photo). */
-export type Membre = { nom: string; promo: string } | { nom: string; externe: true };
+/** Membre du CPES (rôle facultatif, affiché au survol : mandat, fonction) ou membre extérieur. */
+export type Membre = { nom: string; promo: string; role?: Bilingue } | { nom: string; externe: true };
 
 export interface Realisation {
   id: string;
@@ -173,6 +174,10 @@ export const realisations: Realisation[] = [
       fr: 'Créée par les diplômés de la première promotion, l’association rassemble les anciens étudiants du CPES Paris-Saclay pour garder le lien entre les promotions, entre anciens comme avec les étudiants actuels.',
       en: 'Founded by graduates of the first cohort, the association brings together former CPES Paris-Saclay students to keep the cohorts connected, among alumni and with current students.',
     },
+    equipe: [
+      { nom: 'Lia Biscafé-Park', promo: 'CPES26' },
+      { nom: 'Tharushan Uthayakumar', promo: 'CPES26' },
+    ],
     couverture: {
       fond: '#0D0057',
       image: '/assets/realisations/alumni.webp',
@@ -356,6 +361,11 @@ export const realisations: Realisation[] = [
       fr: 'Créé par les étudiants de la première promotion, le bureau des étudiants anime la vie étudiante du CPES Paris-Saclay : week-end d’intégration, sweats de promo, parrainage entre promotions et bien plus encore.',
       en: 'Founded by students of the first cohort, the student union runs student life at the CPES Paris-Saclay: welcome weekend, cohort sweatshirts, a buddy scheme between cohorts and much more.',
     },
+    equipe: [
+      { nom: 'Lia Biscafé-Park', promo: 'CPES26', role: { fr: 'mandat 2024-2025', en: '2024-2025 term' } },
+      { nom: 'Tharushan Uthayakumar', promo: 'CPES26', role: { fr: 'mandat 2024-2025', en: '2024-2025 term' } },
+      { nom: 'Sarra Damak', promo: 'CPES27', role: { fr: 'mandat 2026-2027', en: '2026-2027 term' } },
+    ],
     couverture: {
       fond: '#70020F',
       image: '/assets/realisations/bde.webp',

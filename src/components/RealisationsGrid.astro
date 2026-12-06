@@ -29,7 +29,7 @@ const t = {
 const cle = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 const photos = new Map(etudiants.filter((e) => e.photo).map((e) => [cle(e.nom), e.photo as string]));
 
-// Membre du CPES : nom complet, promo et photo. Hors CPES : « Prénom N. », sans photo.
+// Membre du CPES : nom complet, promo, rôle éventuel et photo. Hors CPES : « Prénom N. », sans photo.
 function membre(m: Membre) {
   const mots = m.nom.split(/\s+/).filter(Boolean);
   if ('externe' in m) {
@@ -38,7 +38,8 @@ function membre(m: Membre) {
     return { cpes: false, photo: undefined, initiales: mots[0][0].toUpperCase() + initialeNom, bulle: `${affiche} (${t.horsCpes})` };
   }
   const initiales = m.nom.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
-  return { cpes: true, photo: photos.get(cle(m.nom)), initiales, bulle: `${m.nom} (${m.promo})` };
+  const role = m.role ? `, ${tr(m.role)}` : '';
+  return { cpes: true, photo: photos.get(cle(m.nom)), initiales, bulle: `${m.nom} (${m.promo})${role}` };
 }
 
 const types = (Object.keys(libellesTypes) as TypeRealisation[]).filter((t) => realisations.some((r) => r.type === t));
@@ -246,7 +247,9 @@ const filtres: Record<TypeRealisation, { fr: string; en: string }> = {
     background-repeat: no-repeat;
   }
 
+  /* Repère des bulles : elles s'ouvrent au-dessus de la rangée, alignées à gauche, pour rester dans la carte. */
   .avatars {
+    position: relative;
     display: flex;
     margin: 0;
     padding: 0;
@@ -266,8 +269,10 @@ const filtres: Record<TypeRealisation, { fr: string; en: string }> = {
   .avatars.serres > li + li {
     margin-left: -0.75rem;
   }
+  /* Statique (aussi dans les pages en mode texte) : la bulle se place par rapport à la rangée.
+     Le z-index au survol s'applique quand même, les visages étant des éléments flex. */
   .avatar-membre {
-    position: relative;
+    position: static;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -291,16 +296,16 @@ const filtres: Record<TypeRealisation, { fr: string; en: string }> = {
     background-color: color-mix(in srgb, var(--color-secondary) 5%, var(--color-base-100));
     color: color-mix(in srgb, var(--color-secondary) 45%, transparent);
   }
-  /* Bulle au survol ou au focus clavier : nom et promo (ou « hors CPES »). */
+  /* Bulle au survol ou au focus clavier : nom, promo et rôle (ou « hors CPES »). */
   .avatar-membre[data-bulle]::after {
     content: attr(data-bulle);
     position: absolute;
     bottom: calc(100% + 0.45rem);
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
     z-index: 10;
+    width: max-content;
+    max-width: 100%;
     padding: 0.3rem 0.55rem;
-    white-space: nowrap;
     font-size: 0.7rem;
     font-weight: 600;
     background: var(--color-secondary);
