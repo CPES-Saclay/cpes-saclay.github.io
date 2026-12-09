@@ -10,20 +10,22 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.0.0",
-    "@astrojs/sitemap": "^3.7.4",
-    "@fontsource/montserrat": "^5.3.0",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/montserrat": "^5.3.1",
     "@iconify-json/ri": "^1.2.10",
     "@iconify-json/tabler": "latest",
-    "@r4ai/remark-callout": "^0.6.2",
+    "@r4ai/remark-callout": "^0.6.3",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
     "astro-icon": "^1.2.0",
     "echarts": "^6.1.0",
     "satori": "^0.26.0",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
     "daisyui": "latest"
