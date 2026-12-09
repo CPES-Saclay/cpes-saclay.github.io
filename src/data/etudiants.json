@@ -21,7 +21,7 @@
     "annee": "L2",
     "parcours": "sante",
     "linkedin": "https://www.linkedin.com/in/gcanis/",
-    "contact": "guilhem.canis@universite-paris-saclay.fr"
+    "contact": "guilhem.canis@cpes-paris-saclay.fr"
   },
   {
     "nom": "Léa POLAT",
@@ -30,6 +30,13 @@
     "parcours": "sante",
     "linkedin": "https://www.linkedin.com/in/l%C3%A9a-polat-49bb9436a/",
     "contact": "lea.polat@universite-paris-saclay.fr"
+  },
+  {
+    "nom": "Matthieu GAUTRET DE LA MORICIERE",
+    "photo": "/assets/etudiants/matthieurgautret.jpeg",
+    "annee": "L2",
+    "parcours": "societe",
+    "linkedin": "https://www.linkedin.com/in/matthieu-gautret-de-la-moriciere-567969355/",
   },
   {
     "nom": "Maxence PAUZIES",

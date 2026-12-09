@@ -84,7 +84,8 @@ export const emploisDuTemps: Partial<Record<'L1' | 'L2' | 'L3', Creneau[]>> = {
     { jour: 3, debut: '14:00', fin: '16:00', cours: ['economie-politiques-sociales-et-sante-l2'] },
     { jour: 3, debut: '16:00', fin: '17:00', cours: ['economie-politiques-sociales-et-sante-l2'], partiel: true },
     // Vendredi
-    { jour: 4, debut: '08:00', fin: '18:00', cours: ['methodes-entrepreneur-hec'], semestres: ['S1'], periode: 'B1' },
+    { jour: 4, debut: '10:00', fin: '13:00', cours: ['methodes-entrepreneur-hec'], semestres: ['S1'], periode: 'B1' },
+    { jour: 4, debut: '14:00', fin: '17:00', cours: ['methodes-entrepreneur-hec'], semestres: ['S1'], periode: 'B1' },
     { jour: 4, debut: '09:00', fin: '12:00', cours: ['statistiques-2'], semestres: ['S1'], periode: 'B2' },
     { jour: 4, debut: '08:30', fin: '12:30', cours: ['introduction-r-rstudio'], semestres: ['S2'] },
     { jour: 4, debut: '13:00', fin: '15:00', cours: ['affaires-europeennes'], semestres: ['S2'], periode: 'B5' },
